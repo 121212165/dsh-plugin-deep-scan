@@ -39,7 +39,7 @@ export function queryFor(term: string, channel: Channel, qualifiers = ''): strin
     case 'phrase': return `"${term}"${suffix}`;
     case 'loose': return `${term}${suffix}`;
     case 'readme': return `${term}${suffix} in:readme`;
-    case 'topic': return term.startsWith('topic:') ? term : `topic:${term}`;
+    case 'topic': return `${term.startsWith('topic:') ? term : `topic:${term}`}${suffix}`;
   }
 }
 

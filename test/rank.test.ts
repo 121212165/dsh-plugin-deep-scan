@@ -39,6 +39,13 @@ test('same channel sorts by stars; dedup merges terms across channels', () => {
   assert.equal(merged.terms.size, 1); // same term, counted once
 });
 
+test('a later more-precise hit upgrades a repository already in the pool', () => {
+  const first = rank(results([['topic', 'niche', [repo('a/one', 100)]]]), ['topic:niche']);
+  const upgraded = rank(results([['phrase', 'niche writing', [repo('a/one', 100)]]]), ['niche writing'], first);
+  assert.equal(upgraded.repos.get('a/one')!.channel, 'phrase');
+  assert.equal(ranked(upgraded)[0]!.channel, 'phrase');
+});
+
 test('forks and archived repos are dropped', () => {
   const pool = rank(results([
     ['loose', 'x', [{ ...repo('f/fork', 999), fork: true }, { ...repo('a/dead', 999), archived: true }, repo('k/keep', 1)]],

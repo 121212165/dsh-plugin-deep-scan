@@ -44,6 +44,7 @@ export function rank(results: Map<string, RawRepo[]>, terms: string[], previous?
       const entry = pool.repos.get(repo.full_name);
       if (entry) {
         entry.terms.add(term);
+        if (CHANNEL_ORDER.indexOf(channel) < CHANNEL_ORDER.indexOf(entry.channel)) entry.channel = channel;
       } else {
         pool.repos.set(repo.full_name, {
           fullName: repo.full_name,
