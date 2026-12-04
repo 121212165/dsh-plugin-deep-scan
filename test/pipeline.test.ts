@@ -42,6 +42,7 @@ test('queryFor builds the four channel variants', () => {
   assert.equal(queryFor('写小说', 'readme'), '写小说 in:readme');
   assert.equal(queryFor('novel-writing', 'topic'), 'topic:novel-writing');
   assert.equal(queryFor('topic:x', 'topic'), 'topic:x'); // no double prefix
+  assert.equal(queryFor('topic:x', 'topic', 'language:python stars:>=50'), 'topic:x language:python stars:>=50');
 });
 
 test('pipeline: mine-and-iterate then stop when the pool dries up', async () => {
